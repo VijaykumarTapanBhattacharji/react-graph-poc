@@ -25,6 +25,33 @@ export type GraphEdgeData = {
   activities: Record<string, EdgeActivity>
 }
 
+export type BusSourcePort = {
+  id: string
+  colour: string
+  colourName: string
+  leftPercent: number
+}
+
+export type BusRoute = {
+  groupId: string
+  sourceHandleId: string
+  colour: string
+  colourName: string
+  order: number
+  busY: number
+  busStartX: number
+  busEndX: number
+  busOwner: boolean
+}
+
+export type ProcessNodeViewData = GraphNodeData & {
+  sourcePorts: BusSourcePort[]
+}
+
+export type AnimatedFlowEdgeData = GraphEdgeData & {
+  busRoute?: BusRoute
+}
+
 export type GraphNode = {
   id: string
   data: GraphNodeData
@@ -143,8 +170,8 @@ export type GraphState = {
   runs: Record<string, ExecutionRun>
 }
 
-export type ProcessFlowNode = Node<GraphNodeData, 'process'>
-export type AnimatedFlowEdge = Edge<GraphEdgeData, 'animatedFlow'>
+export type ProcessFlowNode = Node<ProcessNodeViewData, 'process'>
+export type AnimatedFlowEdge = Edge<AnimatedFlowEdgeData, 'animatedFlow'>
 
 export const emptyGraphState: GraphState = {
   revision: 0,

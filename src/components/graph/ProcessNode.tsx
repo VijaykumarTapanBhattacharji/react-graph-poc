@@ -17,7 +17,20 @@ function ProcessNodeComponent({ data, id }: NodeProps<ProcessFlowNode>) {
           {data.activeRunIds.length} active run{data.activeRunIds.length === 1 ? '' : 's'}
         </div>
       )}
-      <Handle type="source" position={Position.Bottom} />
+      {data.sourcePorts.length > 0 ? data.sourcePorts.map((port) => (
+        <Handle
+          key={port.id}
+          id={port.id}
+          type="source"
+          position={Position.Bottom}
+          className="process-node__bus-handle"
+          style={{ left: `${port.leftPercent}%`, backgroundColor: port.colour }}
+          aria-label={`${port.colourName} outgoing branch`}
+          data-branch-colour={port.colourName}
+        />
+      )) : (
+        <Handle type="source" position={Position.Bottom} />
+      )}
     </article>
   )
 }

@@ -6,6 +6,8 @@
 - `src/layout`: ELK layout boundary and shared node dimensions.
 - `src/transport`: event-source contract and mock streaming adapter.
 - `src/components/graph`: React Flow rendering only.
+- `src/components/dashboard`: application shell and dashboard chrome.
+- `src/features/processGraph`: graph lifecycle orchestration and derived view state.
 - `src/data` and `src/test`: demo fixtures and test setup.
 
 ## Required checks

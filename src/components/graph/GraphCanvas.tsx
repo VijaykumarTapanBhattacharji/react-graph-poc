@@ -6,7 +6,6 @@ import {
   MiniMap,
   ReactFlow,
   ReactFlowProvider,
-  useNodesInitialized,
   useReactFlow,
   type EdgeTypes,
   type NodeTypes,
@@ -46,42 +45,48 @@ function GraphCanvasInner({
   onReset,
 }: GraphCanvasProps) {
   const { fitView } = useReactFlow()
-  const nodesInitialized = useNodesInitialized()
   const didInitialFit = useRef(false)
 
   useEffect(() => {
-    if (!nodesInitialized || didInitialFit.current || nodes.length === 0) return
-    didInitialFit.current = true
-    void fitView({ padding: 0.2, duration: 350 })
-  }, [fitView, nodes.length, nodesInitialized])
+    if (didInitialFit.current || nodes.length === 0) return
+    const timer = window.setTimeout(() => {
+      didInitialFit.current = true
+      void fitView({ padding: 0.28, duration: 350 })
+    }, 150)
+    return () => window.clearTimeout(timer)
+  }, [fitView, nodes.length])
 
   return (
-    <ReactFlow
-      nodes={nodes}
-      edges={edges}
-      nodeTypes={nodeTypes}
-      edgeTypes={edgeTypes}
-      nodesDraggable={false}
-      nodesConnectable={false}
-      elementsSelectable={false}
-      panOnDrag
-      zoomOnScroll
-      zoomOnPinch
-      minZoom={0.25}
-      maxZoom={2.25}
-      proOptions={{ hideAttribution: true }}
-    >
-      <Background variant={BackgroundVariant.Dots} gap={22} size={1.3} />
-      <Controls showInteractive={false} />
-      <MiniMap nodeColor={nodeColour} pannable zoomable />
+    <div className="graph-canvas">
       <GraphToolbar
         isDemoRunning={isDemoRunning}
         onAddNode={onAddNode}
-        onFitView={() => void fitView({ padding: 0.2, duration: 350 })}
+        onFitView={() => void fitView({ padding: 0.28, duration: 350 })}
         onPlayPath={onPlayPath}
         onReset={onReset}
       />
-    </ReactFlow>
+      <div className="graph-canvas__viewport">
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          elementsSelectable={false}
+          panOnDrag
+          zoomOnScroll
+          zoomOnPinch
+          minZoom={0.25}
+          maxZoom={2.25}
+          proOptions={{ hideAttribution: true }}
+        >
+          <Background variant={BackgroundVariant.Dots} gap={22} size={1.3} />
+          <Controls showInteractive={false} />
+          <MiniMap nodeColor={nodeColour} pannable zoomable />
+        </ReactFlow>
+      </div>
+    </div>
   )
 }
 

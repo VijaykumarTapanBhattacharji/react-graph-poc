@@ -40,7 +40,7 @@ export function selectFlowNodes(state: GraphState): ProcessFlowNode[] {
   return Object.values(state.nodes).map((node) => ({
     id: node.id,
     type: 'process',
-    data: node.data,
+    data: { ...node.data, sourcePorts: [] },
     position: { x: 0, y: 0 },
   }))
 }
@@ -51,7 +51,7 @@ export function selectFlowEdges(state: GraphState): AnimatedFlowEdge[] {
     source: edge.source,
     target: edge.target,
     type: 'animatedFlow',
-    data: edge.data,
+    data: { ...edge.data },
   }))
 }
 

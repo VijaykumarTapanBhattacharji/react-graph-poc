@@ -21,6 +21,7 @@ export async function layoutGraph(
       'elk.spacing.nodeNode': '48',
       'elk.layered.spacing.nodeNodeBetweenLayers': '72',
       'elk.spacing.componentComponent': '64',
+      'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
     },
     children: nodes.map((node) => ({
       id: node.id,
