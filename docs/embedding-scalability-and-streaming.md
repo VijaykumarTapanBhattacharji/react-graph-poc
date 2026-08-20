@@ -1,9 +1,5 @@
 # Graph Embedding, Scalability, and Streaming Notes
 
-## Status and audience
-
-This document records the architectural and performance findings from the graph proof of concept. It is intended for developers integrating the graph into the main dashboard or replacing the mock source with a backend event stream.
-
 ## Decision summary
 
 - `GraphCanvas` is a reusable renderer and can be mounted in any page with a correctly sized parent.
